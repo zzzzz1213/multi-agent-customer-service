@@ -1,8 +1,44 @@
 # 电商售后多智能体智能客服系统
 
-面向电商售后场景的智能客服平台，基于微服务架构集成 RAG 检索、多智能体协作、LangGraph 推理引擎、记忆管理和可观测能力。
+面向电商售后的多智能体智能客服平台，集成 RAG 检索、工具调用、记忆管理、可观测能力和多服务协作。
 
-项目重点不只是回答 FAQ，而是围绕订单履约、物流异常、退款退货、商品质量和投诉升级形成可演示的业务处理链：从用户问题识别，到知识检索、工具查询、专业智能体协作、客服答复和人工复核建议输出。
+## 快速概览
+
+- 覆盖单轮问答、RAG 检索、多智能体协作和记忆能力。
+- 前后端与后端能力拆分为独立服务，便于演示、调试和部署。
+- 提供本地联调脚本、Docker Compose 编排和评估工具。
+
+## 架构预览
+
+```mermaid
+flowchart LR
+  U[用户 / 客服]
+  F[前端]
+  G[API Gateway]
+  S1[单智能体服务]
+  S2[多智能体服务]
+  R[RAG 服务]
+  M[记忆服务]
+  T[MCP 工具服务]
+  L[LLM 管理服务]
+
+  U --> F --> G
+  G --> S1
+  G --> S2
+  S1 --> R
+  S1 --> M
+  S1 --> T
+  S1 --> L
+  S2 --> L
+```
+
+## 快速体验
+
+最短体验路径：
+
+1. 启动基础设施和核心服务：`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\dev-smoke.ps1`
+2. 启动前端后打开 `http://localhost:3000`，如果 3000 被占用则会自动切到 3002。
+3. 如果想看接口校验结果，再运行：`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-api-gateway.ps1`
 
 ## 目录
 
