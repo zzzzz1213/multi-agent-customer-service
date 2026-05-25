@@ -1,0 +1,35 @@
+# RAG Service dependencies
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.0.0
+httpx>=0.24.0
+aiofiles>=23.0.0
+
+# Service discovery
+nacos-sdk-python>=0.1.14
+
+# Configuration
+python-dotenv>=1.0.0
+
+# Optional local reranking support:
+# sentence-transformers>=2.2.0
+#
+# The service can run without sentence-transformers. Reranker falls back to
+# original retrieval order when the package is not installed.
+
+# Elasticsearch
+elasticsearch>=8.11.0,<9.0.0
+
+# Vector store client
+pymilvus>=2.3.0,<3.0.0
+
+# Document processing
+pypdf>=3.17.0
+python-docx>=1.0.0
+
+# LangChain integration
+langchain-core>=0.1.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

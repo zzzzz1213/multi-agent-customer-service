@@ -1,0 +1,56 @@
+﻿{
+    "generated_at":  "2026-05-20T15:00:51",
+    "note":  "Offline resume metrics generated from the local synthetic new-energy customer-service corpus; not online production traffic.",
+    "knowledge":  {
+                      "document_rows":  80,
+                      "categories":  8,
+                      "chunk_policy":  "500 characters with 50-character overlap in the RAG service configuration",
+                      "embedding_model":  "nomic-embed-text",
+                      "embedding_dimension":  768
+                  },
+    "evaluation":  {
+                       "sample_count":  80,
+                       "category_distribution":  [
+                                                     {
+                                                         "category":  "充电服务",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "出行导航",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "调度预约",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "计费结算",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "能耗分析",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "设备运维",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "数据分析",
+                                                         "count":  10
+                                                     },
+                                                     {
+                                                         "category":  "应急支持",
+                                                         "count":  10
+                                                     }
+                                                 ],
+                       "top1_accuracy":  0.8875,
+                       "top3_hit_rate":  0.975,
+                       "recall_at_5":  1,
+                       "routing_accuracy":  0.9375,
+                       "expected_keyword_coverage_at_5":  0.9958,
+                       "failures":  [
+
+                                    ]
+                   }
+}

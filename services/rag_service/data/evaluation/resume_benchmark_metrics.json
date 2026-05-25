@@ -1,0 +1,24 @@
+﻿{
+    "generated_at":  "2026-05-20T15:00:09",
+    "note":  "Offline local retrieval benchmark for resume metrics; this is not an API Gateway or online production pressure test.",
+    "mode":  "offline-local-retrieval",
+    "requests":  200,
+    "success":  200,
+    "failed":  0,
+    "success_rate":  1,
+    "total_elapsed_ms":  26094.27,
+    "throughput_qps":  7.66,
+    "latency_ms":  {
+                       "min":  117.3002,
+                       "avg":  130.4121,
+                       "p50":  129.4235,
+                       "p95":  138.1198,
+                       "p99":  147.7924,
+                       "max":  273.9994
+                   },
+    "corpus":  {
+                   "knowledge_rows":  80,
+                   "eval_samples":  80,
+                   "top_k":  5
+               }
+}

@@ -1,0 +1,102 @@
+# Page Map
+
+## Frontend
+
+- `frontend/src`: React application source.
+- `frontend/vite.config.ts`: Vite development server configuration. The frontend dev server uses port `3000` and proxies `/api` to `http://localhost:8000`.
+- `frontend/eslint.config.js`: ESLint flat config for TypeScript React source checks.
+- `frontend/src/services/api.ts`: Frontend API client, service health status normalization, RAG evidence types, and A2A routing metadata types.
+- `frontend/src/hooks/useAgentChat.ts`: Chat state hook, streaming response parsing, and assistant message rendering for regular and single-agent chat.
+- `frontend/src/hooks/useMultiAgentChat.ts`: Multi-agent chat state hook that maps A2A routing intent labels, task plans, confidence, coordination flags, and evidence hints into frontend messages.
+- `frontend/src/App.tsx`: Main e-commerce after-sales customer-service workbench shell, including stable demo prompts, conversation history, knowledge base entry, memory panel, model configuration, service status, monitoring, and multi-agent mode controls.
+- `frontend/src/components/MultiAgentPanel.tsx`: E-commerce after-sales collaboration controls for auto, parallel, and sequential handling across order lookup, logistics tracking, refund review, complaint escalation, quality evidence, compensation cost, and ticket scheduling roles.
+- `frontend/src/components/KnowledgePanel.tsx`: Knowledge-base management entry point for refund policies, logistics exception guidance, return/exchange rules, quality complaint handling, and operational FAQ content.
+- `frontend/src/components/MemoryPanel.tsx`: User memory and preference panel for persistent customer-service context.
+- `frontend/src/components/ServiceStatusDashboard.tsx`: Service health panel for demo readiness and operations visibility.
+- `frontend/src/components/ChatMessage.tsx`: Chat message renderer with RAG evidence cards and multi-agent routing explanation cards for intent labels, task plans, confidence, coordination needs, and stable evidence hints.
+- `frontend/src/hooks/useAgentChat.ts`: Chat state hook that maps structured RAG evidence from chat responses into message source cards.
+- `frontend/src/services/api.ts`: Frontend API types for `RAGEvidence`, retrieval confidence, answer policy, and escalation flags.
+- `services/rag_service/service.py`: RAG retrieval pipeline and confidence/evidence policy calculation.
+- `services/rag_service/server.py`: RAG HTTP response schema exposing `confidence`, `evidence_summary`, `should_escalate`, and `answer_policy`.
+- `services/single_agent_service/service.py`: Single-agent orchestration, LLM client setup, RAG client setup, conversation history, and streaming chat responses.
+- `services/single_agent_service/agent/nodes.py`: LangGraph routing, RAG retrieval, LLM generation, RAG fallback answer generation, tool execution, and final response nodes.
+- `services/single_agent_service/agent/state.py`: Agent state fields for RAG confidence, answer policy, escalation state, and structured evidence summaries.
+- `services/single_agent_service/server.py`: Single-agent HTTP response schema passing RAG evidence metadata to API clients.
+- `services/agents_service/common/base_executor.py`: Shared specialized-agent executor with LLM invocation and local tool-context fallback when the configured LLM endpoint is unavailable.
+- `services/multi_agent_service/a2a/client.py`: A2A JSON-RPC client for sending `message/send` and `message/stream` requests to specialized agents through their root Starlette endpoint.
+- `services/multi_agent_service/routing/routing_agent.py`: E-commerce after-sales routing rules, compound-intent detection, selected agents, task plans, and stable evidence hints.
+- `services/multi_agent_service/service.py`: Multi-agent orchestration and deterministic structured aggregation when no LLM aggregator is configured.
+- `services/multi_agent_service/tests/test_a2a_client.py`: Regression test for A2A agent task endpoint URL construction.
+- `services/multi_agent_service/tests/test_routing_agent.py`: Unit tests for logistics delay refund disputes, logistics tracking, product quality complaints, and after-sales operations routing.
+- `services/multi_agent_service/tests/test_service_aggregation.py`: Unit tests for deterministic multi-agent aggregation output.
+- `services/api_gateway/tests/test_compat_routes.py`: API Gateway frontend compatibility route tests.
+- `scripts/dev-smoke.ps1`: Local Docker and frontend smoke-test entrypoint.
+- `scripts/test-api-gateway.ps1`: API Gateway compatibility test entrypoint.
+- `README.md`: Primary human-facing setup guide with verified local ports and Gateway API examples.
+
+## Product Flow Map
+
+- New positioning: the project is presented as an e-commerce after-sales intelligent customer-service system rather than a generic customer-service shell.
+- Main roles: shopper, customer-service agent, merchant/warehouse operator, logistics support, and operations manager.
+- Main business loops: logistics delay, refund dispute, return/exchange, product quality complaint, payment/discount review, ticket forecasting, and escalation recommendation.
+- RAG loop: after-sales policy or support question -> `/api/rag/retrieve` -> source-grounded answer through single-agent chat.
+- Trustworthy RAG loop: retrieve documents -> calculate confidence and answer policy -> pass evidence summaries to single-agent answer generation -> show source cards and escalation warning in the frontend.
+- Single-agent fallback loop: retrieve evidence -> LLM call fails -> build a conservative answer from evidence excerpts, identifiers, and manual-review rules -> show answer plus source cards in the frontend.
+- Local LLM loop: Docker services default to Ollama model `qwen2.5:7b` through `LLM_MODEL`, and users can override it with an environment variable before starting Compose.
+- RAG prompt-safety loop: retrieved evidence stays internal to the generation step, low-confidence evidence uses a deterministic support answer, and final text is checked for internal prompt fragments before it reaches the frontend.
+- Multi-agent loop: compound e-commerce after-sales question -> `/api/a2a/chat` -> route to logistics, order, refund, complaint, quality, compensation, data, or scheduling agents -> aggregate response.
+- Multi-agent routing output now includes `intent_labels`, `task_plan`, and `evidence_hints`; the frontend renders these as problem triage, collaboration tasks, and demo evidence clues so compound questions explain why each agent participates.
+- Multi-agent summaries and task plans use Chinese customer-facing role names in API responses, avoiding exposed internal names such as `Charging Manager` in the chat transcript.
+- Multi-agent task loop: selected agent URL -> root A2A JSON-RPC `message/send` POST -> specialized agent executor -> aggregated answer; agent-card health checks remain separate from task submission.
+- Specialized-agent fallback loop: tool execution succeeds -> LLM call fails or is unavailable -> executor returns formatted tool context plus manual-review guidance for local demos.
+- Frontend demo loop: choose a stable after-sales prompt -> inspect answer text -> inspect RAG source cards or multi-agent route/task/evidence cards -> use service status, monitoring, memory, or knowledge panels to explain system readiness and support context.
+- Frontend layout polish: the main header prevents title wrapping, shows only one active Agent engine toggle, and uses compact icon controls for service status, monitoring, memory, model config, knowledge base, system info, and clearing chat.
+- Operations loop: service status and monitoring panels show whether the local demo services are ready and where degraded dependencies appear.
+
+## Service Endpoints
+
+- API Gateway: `http://localhost:8000`
+- Gateway service health proxy: `http://localhost:8000/api/services/{service-name}/health`
+- Gateway conversation list compatibility endpoint: `http://localhost:8000/api/memory/conversations`
+- Gateway LLM provider/config endpoints: `http://localhost:8000/api/llm/providers`, `http://localhost:8000/api/llm/config`
+- Gateway system info endpoint: `http://localhost:8000/api/system/info`
+- Gateway RAG knowledge endpoints: `http://localhost:8000/api/rag/documents`, `http://localhost:8000/api/rag/retrieve`, `http://localhost:8000/api/rag/stats`, `http://localhost:8000/api/rag/health`
+- Gateway Memory compatibility endpoints: `http://localhost:8000/api/memory/conversations`, `http://localhost:8000/api/memory/users/{user-id}/preferences`, `http://localhost:8000/api/memory/stats`
+- Gateway MCP compatibility endpoints: `http://localhost:8000/api/mcp/tools`, `http://localhost:8000/api/mcp/tools/{tool-name}`, `http://localhost:8000/api/mcp/tools/{tool-name}/execute`
+- Gateway single-agent compatibility endpoints: `http://localhost:8000/api/agent/chat`, `http://localhost:8000/api/agent/chat/stream`, `http://localhost:8000/api/agent/health`
+- Gateway regular chat streaming endpoint: `http://localhost:8000/api/chat/stream`
+- Single Agent Service RAG dependency URL in Docker: `SERVICE_URL_RAG_SERVICE=http://rag-service:8002`
+- Gateway A2A compatibility endpoints: `http://localhost:8000/api/a2a/agents`, `http://localhost:8000/api/a2a/chat`, `http://localhost:8000/api/a2a/chat/parallel`, `http://localhost:8000/api/a2a/chat/sequential`
+- Gateway monitoring compatibility endpoints: `http://localhost:8000/api/monitoring/stats`, `http://localhost:8000/api/monitoring/metrics`, `http://localhost:8000/api/monitoring/traces`
+- Gateway compatibility route test command: `python -m pytest services/api_gateway/tests`
+- Local dev smoke command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\dev-smoke.ps1`
+- Gateway test script command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-api-gateway.ps1`
+- RAG service test command: `python -m pytest services/rag_service/tests/test_service.py`
+- Frontend production build command: `npm run build` from `frontend/`
+- Multi-agent routing and aggregation test command: `python -m pytest services/multi_agent_service/tests`
+- Resume metrics evaluation command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\evaluate-resume-metrics.ps1`
+- Resume metrics benchmark command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\benchmark-resume-metrics.ps1`
+- Stable after-sales demo data source: `services/agents_service/common/mock_data.py`
+- Stable delayed-order demo id: `ORDER-DELAYED-001`
+- Stable refund-dispute demo id: `REFUND-DISPUTE-001`
+- Stable product-quality demo id: `SKU-QUALITY-001`
+- Stable after-sales-ticket demo id: `TICKET-AFTERSALE-001`
+- RAG Service health: `http://localhost:8002/health`
+- RAG native document indexing endpoint: `http://localhost:8002/api/documents`
+- Memory Service: `http://localhost:8008`
+- Memory Service health: `http://localhost:8008/health`
+- Multi-Agent Service: `http://localhost:8006`
+- Multi-Agent health summary: `http://localhost:8006/health`
+- Monitoring Prometheus metrics: `http://localhost:8004/metrics`
+- Travel Assistant Agent: `http://localhost:9101/.well-known/agent-card.json`
+- Charging Manager Agent: `http://localhost:9002/.well-known/agent-card.json`
+- Billing Advisor Agent: `http://localhost:9003/.well-known/agent-card.json`
+- Emergency Support Agent: `http://localhost:9004/.well-known/agent-card.json`
+- Data Analyst Agent: `http://localhost:9005/.well-known/agent-card.json`
+- Maintenance Expert Agent: `http://localhost:9006/.well-known/agent-card.json`
+- Energy Advisor Agent: `http://localhost:9007/.well-known/agent-card.json`
+- Scheduling Advisor Agent: `http://localhost:9008/.well-known/agent-card.json`
+- Grafana: `http://localhost:3001`
+- Prometheus: `http://localhost:9090`
+- Nacos: `http://localhost:8848`
+- Frontend fallback dev URL when local port `3000` is occupied: `http://localhost:3002`

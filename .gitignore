@@ -1,0 +1,29 @@
+# Runtime and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and local data
+logs/
+**/logs/
+*.log
+*.db
+data/memory_store/
+services/*/data/*.db
+
+# Dependencies and generated caches
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+frontend/dist/
+
+# IDE and local tool state
+.idea/
+.vscode/
+.docker-codex-temp/
