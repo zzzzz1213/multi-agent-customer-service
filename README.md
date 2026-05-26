@@ -146,14 +146,14 @@ flowchart LR
 |                | Multi Agent Service  | 8006 | 多智能体协调服务             |
 |                | LLM Manager Service  | 8007 | LLM 模型管理与配置           |
 |                | Memory Service       | 8008 | 对话记忆与用户偏好           |
-| **专业智能体** | Travel Assistant     | 9101 | 物流助手 - 物流轨迹          |
-|                | Charging Manager     | 9002 | 订单管家 - 订单状态          |
-|                | Billing Advisor      | 9003 | 退款顾问 - 退款复核          |
-|                | Emergency Support    | 9004 | 投诉处理 - 售后升级          |
-|                | Data Analyst         | 9005 | 数据分析师 - 售后报告        |
-|                | Maintenance Expert   | 9006 | 质检专家 - 质量证据          |
-|                | Energy Advisor       | 9007 | 补偿顾问 - 成本优化          |
-|                | Scheduling Advisor   | 9008 | 排班顾问 - 工单预测          |
+| **专业智能体** | 物流助手             | 9101 | 物流轨迹查询与异常跟进       |
+|                | 订单管家             | 9002 | 订单状态核查与履约协同       |
+|                | 退款顾问             | 9003 | 退款复核与金额解释           |
+|                | 投诉处理             | 9004 | 售后升级与纠纷协调           |
+|                | 售后数据分析         | 9005 | 售后数据分析与运营报告       |
+|                | 质检专家             | 9006 | 质量证据核验与责任判断       |
+|                | 补偿顾问             | 9007 | 补偿建议与成本优化           |
+|                | 排班顾问             | 9008 | 工单预测与排班协同           |
 
 ### 服务调用关系
 
@@ -611,7 +611,7 @@ python run_agent.py billing_advisor --port 9003
 | 退款争议 | REFUND-DISPUTE-001 退款金额为什么不一致？    | 退款顾问、支付流水、优惠抵扣和人工复核 |
 | 商品质量 | SKU-QUALITY-001 商品破损需要怎么处理？       | 质检专家、投诉处理、证据材料和升级建议 |
 | 支付优惠 | 优惠券没抵扣，退款金额怎么算？               | 支付规则、优惠券政策、补偿建议         |
-| 售后运营 | 生成本周售后率、退款率和排班建议             | 数据分析、补偿顾问、排班顾问协作       |
+| 售后运营 | 生成本周售后率、退款率和排班建议             | 售后数据分析、补偿顾问、排班顾问协作   |
 
 ### RAG 检索流程
 
@@ -945,14 +945,14 @@ intelligent-customer-service/
 │   │
 │   ├── agents_service/           # A2A 智能体
 │   │   ├── common/               # 共享代码
-│   │   ├── travel_assistant/     # 出行助手 (Port 9101)
-│   │   ├── charging_manager/     # 充电管家 (Port 9002)
-│   │   ├── billing_advisor/      # 费用顾问 (Port 9003)
-│   │   ├── emergency_support/    # 故障急救 (Port 9004)
-│   │   ├── data_analyst/         # 数据分析师 (Port 9005)
-│   │   ├── maintenance_expert/   # 运维专家 (Port 9006)
-│   │   ├── energy_advisor/       # 能源顾问 (Port 9007)
-│   │   └── scheduling_advisor/   # 调度顾问 (Port 9008)
+│   │   ├── travel_assistant/     # 物流助手 (Port 9101)
+│   │   ├── charging_manager/     # 订单管家 (Port 9002)
+│   │   ├── billing_advisor/      # 退款顾问 (Port 9003)
+│   │   ├── emergency_support/    # 投诉处理 (Port 9004)
+│   │   ├── data_analyst/         # 售后数据分析 (Port 9005)
+│   │   ├── maintenance_expert/   # 质检专家 (Port 9006)
+│   │   ├── energy_advisor/       # 补偿顾问 (Port 9007)
+│   │   └── scheduling_advisor/   # 排班顾问 (Port 9008)
 │   │
 │   └── common/                   # 公共模块
 │       ├── config.py             # 配置管理

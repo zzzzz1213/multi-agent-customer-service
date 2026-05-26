@@ -44,7 +44,7 @@ class StationSearchTool:
             longitude: User's longitude
             radius_km: Search radius in kilometers
             limit: Maximum number of results
-            fast_charging_only: Filter for fast charging stations only
+            fast_charging_only: Filter for priority logistics nodes only
             min_available_ports: Minimum required available ports
 
         Returns:

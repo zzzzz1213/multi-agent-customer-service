@@ -88,14 +88,14 @@
 - Multi-Agent Service: `http://localhost:8006`
 - Multi-Agent health summary: `http://localhost:8006/health`
 - Monitoring Prometheus metrics: `http://localhost:8004/metrics`
-- Travel Assistant Agent: `http://localhost:9101/.well-known/agent-card.json`
-- Charging Manager Agent: `http://localhost:9002/.well-known/agent-card.json`
-- Billing Advisor Agent: `http://localhost:9003/.well-known/agent-card.json`
-- Emergency Support Agent: `http://localhost:9004/.well-known/agent-card.json`
-- Data Analyst Agent: `http://localhost:9005/.well-known/agent-card.json`
-- Maintenance Expert Agent: `http://localhost:9006/.well-known/agent-card.json`
-- Energy Advisor Agent: `http://localhost:9007/.well-known/agent-card.json`
-- Scheduling Advisor Agent: `http://localhost:9008/.well-known/agent-card.json`
+- 物流助手 Agent: `http://localhost:9101/.well-known/agent-card.json`
+- 订单管家 Agent: `http://localhost:9002/.well-known/agent-card.json`
+- 退款顾问 Agent: `http://localhost:9003/.well-known/agent-card.json`
+- 投诉处理 Agent: `http://localhost:9004/.well-known/agent-card.json`
+- 售后数据分析 Agent: `http://localhost:9005/.well-known/agent-card.json`
+- 质检专家 Agent: `http://localhost:9006/.well-known/agent-card.json`
+- 补偿顾问 Agent: `http://localhost:9007/.well-known/agent-card.json`
+- 排班顾问 Agent: `http://localhost:9008/.well-known/agent-card.json`
 - Grafana: `http://localhost:3001`
 - Prometheus: `http://localhost:9090`
 - Nacos: `http://localhost:8848`

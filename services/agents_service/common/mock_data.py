@@ -306,7 +306,7 @@ class ChargingMockData:
         radius_km: float = 5.0,
         limit: int = 5,
     ) -> List[Dict[str, Any]]:
-        """Return deterministic nearby charging stations."""
+        """Return deterministic nearby logistics nodes."""
         stations = [
             deepcopy(station)
             for station in cls.STATIONS
@@ -317,7 +317,7 @@ class ChargingMockData:
 
     @classmethod
     def generate_charging_status(cls, session_id: Optional[str] = None) -> Dict[str, Any]:
-        """Return a stable charging session status."""
+        """Return a stable logistics session status."""
         session_key = session_id or "ORDER-DELAYED-001"
         if session_key in cls.CHARGING_SESSIONS:
             return deepcopy(cls.CHARGING_SESSIONS[session_key])
@@ -424,7 +424,7 @@ class EnergyMockData:
             "last_maintenance_date": "2026-03-18",
             "next_maintenance_date": "2026-05-22",
             "components": [
-                {"name": "充电模块", "health": 72, "last_check": "2026-05-19"},
+                    {"name": "核心模块", "health": 72, "last_check": "2026-05-19"},
                 {"name": "通信模块", "health": 88, "last_check": "2026-05-19"},
                 {"name": "计量模块", "health": 81, "last_check": "2026-05-18"},
                 {"name": "安全模块", "health": 93, "last_check": "2026-05-19"},
@@ -451,7 +451,7 @@ class EnergyMockData:
             "last_maintenance_date": "2026-04-26",
             "next_maintenance_date": "2026-06-25",
             "components": [
-                {"name": "充电模块", "health": 92, "last_check": "2026-05-19"},
+                {"name": "核心模块", "health": 92, "last_check": "2026-05-19"},
                 {"name": "通信模块", "health": 95, "last_check": "2026-05-19"},
                 {"name": "计量模块", "health": 90, "last_check": "2026-05-18"},
                 {"name": "安全模块", "health": 96, "last_check": "2026-05-19"},

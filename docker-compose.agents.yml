@@ -1,6 +1,6 @@
 # A2A Agents Docker Compose
 # ==========================
-# Specialized A2A agents for multi-agent coordination
+# Specialized after-sales agents for e-commerce customer service coordination
 #
 # Prerequisites:
 #   Start infrastructure first: docker-compose -f docker-compose.infra.yml up -d
@@ -13,8 +13,7 @@
 #   Stop all: docker-compose -f docker-compose.agents.yml down
 
 # Common environment variables for all agents
-x-agent-env: &agent-env
-  # LLM Configuration
+x-agent-env: &agent-env # LLM Configuration
   LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
   LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434}
   LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
@@ -58,7 +57,7 @@ x-agent-common: &agent-common
 
 services:
   # ============================================
-  # Charging Domain Agents (For Car Owners)
+  # E-commerce After-sales Agents (Customer-facing)
   # ============================================
 
   travel-assistant:
@@ -74,7 +73,13 @@ services:
       AGENT_NAME: travel_assistant
       AGENT_PORT: "9101"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9101/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9101/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -93,7 +98,13 @@ services:
       AGENT_NAME: charging_manager
       AGENT_PORT: "9002"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9002/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9002/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -112,7 +123,13 @@ services:
       AGENT_NAME: billing_advisor
       AGENT_PORT: "9003"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9003/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9003/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -131,14 +148,20 @@ services:
       AGENT_NAME: emergency_support
       AGENT_PORT: "9004"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9004/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9004/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 15s
 
   # ============================================
-  # Energy Management Agents (For Operators)
+  # After-sales Operations Agents (Operations-facing)
   # ============================================
 
   data-analyst:
@@ -154,7 +177,13 @@ services:
       AGENT_NAME: data_analyst
       AGENT_PORT: "9005"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9005/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9005/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -173,7 +202,13 @@ services:
       AGENT_NAME: maintenance_expert
       AGENT_PORT: "9006"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9006/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9006/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -192,7 +227,13 @@ services:
       AGENT_NAME: energy_advisor
       AGENT_PORT: "9007"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9007/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9007/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -211,7 +252,13 @@ services:
       AGENT_NAME: scheduling_advisor
       AGENT_PORT: "9008"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9008/.well-known/agent-card.json"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:9008/.well-known/agent-card.json",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3

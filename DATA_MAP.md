@@ -22,7 +22,7 @@ Docker infrastructure data is stored in named volumes declared by `docker-compos
 - Local smoke-test scripts: `scripts/dev-smoke.ps1` and `scripts/test-api-gateway.ps1`.
 - Resume metrics scripts: `scripts/evaluate-resume-metrics.ps1` and `scripts/benchmark-resume-metrics.ps1`.
 - Resume synthetic knowledge base: `services/rag_service/data/knowledge_base/new_energy_customer_service_knowledge.md` now contains e-commerce after-sales knowledge rows across order fulfillment, refund, quality, payment, complaint, and operations categories.
-- Resume evaluation set: `services/rag_service/data/evaluation/new_energy_eval_set.jsonl` contains 80 labeled questions with expected document ids, categories, and keywords.
+- Resume evaluation set: `services/rag_service/data/evaluation/new_energy_eval_set.jsonl` contains 80 labeled e-commerce after-sales questions with expected document ids, categories, and keywords.
 - Resume metric outputs: `services/rag_service/data/evaluation/resume_eval_metrics.json` and `services/rag_service/data/evaluation/resume_benchmark_metrics.json`.
 - Latest offline resume evaluation metrics: Top-1 88.75%, Top-3 97.5%, Recall@5 100%, routing accuracy 93.75%, keyword coverage@5 99.58%.
 - Latest offline local retrieval benchmark: 200 requests, 100% success rate, 7.66 qps, P95 138.1198 ms, P99 147.7924 ms.

@@ -63,14 +63,14 @@ class TravelAssistantExecutor(BaseAgentExecutor):
         context: RequestContext,
     ) -> str:
         """
-        Process user request for charging station search.
+        Process user request for logistics tracking and delivery support.
 
         Args:
             user_message: User's message
             context: Request context
 
         Returns:
-            Response with charging station information
+            Response with logistics checkpoint information
         """
         logger.info(f"Processing request: {user_message[:100]}...")
 

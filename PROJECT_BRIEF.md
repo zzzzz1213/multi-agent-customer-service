@@ -38,7 +38,7 @@ Intelligent Customer Service is now positioned as an e-commerce after-sales inte
 - Memory Service is part of the local services compose file and stores local memory data under a Docker named volume.
 - The frontend treats backend `degraded` health as a warning state so partial dependency failures do not appear as full service outages.
 - RAG indexing keeps very short non-empty texts as a single chunk so manual knowledge-base experiments can be searched.
-- Resume-oriented RAG experiments include a synthetic new-energy customer-service knowledge base with 80 entries across 8 business categories and an 80-sample evaluation set.
+- Resume-oriented RAG experiments include a synthetic e-commerce after-sales knowledge base with 80 entries across 8 business categories and an 80-sample evaluation set.
 - `scripts/evaluate-resume-metrics.ps1` generates offline retrieval and routing metrics for resume-safe reporting; the latest run produced Top-3 hit rate 97.5%, Recall@5 100%, and routing accuracy 93.75% on the local synthetic set.
 - `scripts/benchmark-resume-metrics.ps1` generates an offline local retrieval benchmark; the latest 200-request run produced 100% success rate, 7.66 qps, P95 138.1198 ms, and P99 147.7924 ms.
 - Local runtime files such as real `.env` files, logs, generated dependency folders, and SQLite data are ignored by default; `.env.example` files remain the shareable templates.
